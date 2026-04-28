@@ -11,6 +11,7 @@ import { GallerySection } from "@/components/GallerySection";
 import { HeroSection } from "@/components/HeroSection";
 import { JoinGuideSection } from "@/components/JoinGuideSection";
 import { ModsSection } from "@/components/ModsSection";
+import { MusicPlayer } from "@/components/MusicPlayer";
 import { Navbar } from "@/components/Navbar";
 import { SERVER_ADDRESS } from "@/lib/constants";
 
@@ -49,6 +50,7 @@ export default function Home() {
         <CTASection onCopy={copyServerAddress} />
       </main>
       <Footer />
+      <MusicPlayer />
       <CopyToast message={toastMessage} />
     </>
   );
