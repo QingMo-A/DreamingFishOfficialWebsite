@@ -21,7 +21,9 @@ export function MusicPlayer() {
   const noteTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const noteIdRef = useRef(0);
   const rotationRef = useRef(0);
+  const wantsAutoplayRef = useRef(true);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [needsGesture, setNeedsGesture] = useState(false);
   const [rotation, setRotation] = useState(0);
   const [notes, setNotes] = useState<FloatingNote[]>([]);
   const reduceMotion = useReducedMotion();
@@ -61,16 +63,39 @@ export function MusicPlayer() {
       return;
     }
 
-    const tryAutoplay = async () => {
+    const playMusic = async () => {
       try {
         await audio.play();
         setIsPlaying(true);
+        setNeedsGesture(false);
+        wantsAutoplayRef.current = false;
       } catch {
         setIsPlaying(false);
+        setNeedsGesture(true);
       }
     };
 
-    void tryAutoplay();
+    const playAfterFirstGesture = () => {
+      if (!wantsAutoplayRef.current || audioRef.current?.paused === false) {
+        return;
+      }
+
+      void playMusic();
+    };
+
+    void playMusic();
+
+    window.addEventListener("pointerdown", playAfterFirstGesture, { passive: true });
+    window.addEventListener("keydown", playAfterFirstGesture);
+    window.addEventListener("touchstart", playAfterFirstGesture, { passive: true });
+    window.addEventListener("wheel", playAfterFirstGesture, { passive: true });
+
+    return () => {
+      window.removeEventListener("pointerdown", playAfterFirstGesture);
+      window.removeEventListener("keydown", playAfterFirstGesture);
+      window.removeEventListener("touchstart", playAfterFirstGesture);
+      window.removeEventListener("wheel", playAfterFirstGesture);
+    };
   }, []);
 
   useEffect(() => {
@@ -120,19 +145,39 @@ export function MusicPlayer() {
     if (isPlaying) {
       audio.pause();
       setIsPlaying(false);
+      setNeedsGesture(false);
+      wantsAutoplayRef.current = false;
       return;
     }
 
     try {
       await audio.play();
       setIsPlaying(true);
+      setNeedsGesture(false);
+      wantsAutoplayRef.current = false;
     } catch {
       setIsPlaying(false);
+      setNeedsGesture(true);
     }
   };
 
   return (
     <div className="fixed bottom-6 right-5 z-[70] sm:right-7">
+      <AnimatePresence>
+        {needsGesture && !isPlaying ? (
+          <motion.div
+            initial={{ opacity: 0, y: 8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.98 }}
+            className="absolute bottom-16 right-0 w-44 rounded-2xl border border-white/12 bg-night/82 px-4 py-3 text-xs leading-5 text-mist/78 shadow-2xl shadow-black/30 backdrop-blur-xl"
+            role="status"
+            aria-live="polite"
+          >
+            点击页面任意位置开启背景音乐
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+
       <div className="pointer-events-none absolute bottom-16 left-1/2 h-28 w-28 -translate-x-1/2">
         <AnimatePresence>
           {isPlaying && !reduceMotion
@@ -164,6 +209,14 @@ export function MusicPlayer() {
         aria-label={isPlaying ? "暂停背景音乐" : "播放背景音乐"}
         aria-pressed={isPlaying}
       >
+        {needsGesture && !isPlaying ? (
+          <motion.span
+            className="absolute inset-0 rounded-full border border-aqua/40"
+            animate={{ scale: [1, 1.22], opacity: [0.45, 0] }}
+            transition={{ duration: 1.55, repeat: Infinity, ease: "easeOut" }}
+            aria-hidden="true"
+          />
+        ) : null}
         <span className="absolute inset-1 rounded-full border border-aqua/20 opacity-70" aria-hidden="true" />
         <motion.span
           className="relative grid h-10 w-10 place-items-center rounded-full bg-white/8 text-aqua"
