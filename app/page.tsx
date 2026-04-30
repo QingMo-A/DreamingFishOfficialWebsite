@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import { AboutSection } from "@/components/AboutSection";
 import { ChangelogSection } from "@/components/ChangelogSection";
+import { ClickEffect } from "@/components/ClickEffect";
 import { CopyToast } from "@/components/CopyToast";
 import { CTASection } from "@/components/CTASection";
 import { FeaturesSection } from "@/components/FeaturesSection";
@@ -50,6 +51,7 @@ export default function Home() {
         <CTASection onCopy={copyServerAddress} />
       </main>
       <Footer />
+      <ClickEffect />
       <MusicPlayer />
       <CopyToast message={toastMessage} />
     </>
