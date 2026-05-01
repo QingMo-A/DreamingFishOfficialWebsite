@@ -20,11 +20,22 @@ export function AboutSection() {
       <div>
         <p className="text-sm font-medium uppercase tracking-[0.22em] text-aqua/80">About DreamingFish</p>
         <h2 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight text-white sm:text-5xl">
-          不只是服务器，而是一个共同建设的世界
+          关于梦鱼服
         </h2>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-mist/72">
-          梦鱼服希望提供一个更稳定、更有归属感的 Minecraft 多模组生存环境。玩家可以在这里合作开荒、建设基地、探索模组、参与活动，并把自己的故事沉淀在社区中。
-        </p>
+        <div className="mt-6 max-w-2xl space-y-5 text-lg leading-8 text-mist/72">
+          <p>
+            梦鱼服最早成立于 2021 年 7 月 10 日。成立之初，我们就希望为玩家带来一个公平、自由、富有探索感的模组生存体验，让大家能在同一个世界里建设、冒险、交流，并留下属于自己的故事。
+          </p>
+          <p>
+            在最初的基岩版时期，服务器持续尝试了大量优质模组内容，也积累了一批活跃而稳定的玩家。那段时间里，梦鱼服始终坚持公益运营，不售卖强度，不以付费优势破坏玩家体验；服务器的更新方向，也主要来自腐竹筛选与玩家推荐。
+          </p>
+          <p>
+            2022 年 11 月，由于腐竹学业原因，服务器暂时停服。直到 2024 年高考结束后，梦鱼服重新启动，并在新的阶段继续探索模组服务器的可能性。随着玩法规划逐渐成熟，服务器也从基岩版模组服转向 Java 版模组服，以追求更稳定、更自由、更适合长期开发的体验。
+          </p>
+          <p>
+            现在，我们已经开始围绕服务器自研模组、设计玩法系统，并持续打磨属于梦鱼服自己的内容方向。我们希望创造的不只是“装了很多模组”的服务器，而是一种更完整、更有参与感，也更值得玩家长期投入的新体验。
+          </p>
+        </div>
 
         <motion.div variants={cardContainerMotion} className="mt-10 grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
           {aboutCards.map((card) => (

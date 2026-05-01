@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 const NOTES = ["♪", "♫", "♬", "♩", "♭"];
 const MUSIC_SRC = "/audio/bg_music.mp3";
+const MUSIC_STATE_KEY = "dreamingfish:bg-music-state";
 
 type FloatingNote = {
   id: number;
@@ -45,11 +46,44 @@ export function MusicPlayer() {
     audioRef.current = audio;
 
     const stopOnEnded = () => setIsPlaying(false);
+    const saveState = () => {
+      window.localStorage.setItem(
+        MUSIC_STATE_KEY,
+        JSON.stringify({
+          currentTime: audio.currentTime,
+          playing: !audio.paused,
+          updatedAt: Date.now()
+        })
+      );
+    };
+
+    try {
+      const saved = window.localStorage.getItem(MUSIC_STATE_KEY);
+      if (saved) {
+        const state = JSON.parse(saved) as { currentTime?: number; playing?: boolean };
+        if (typeof state.currentTime === "number" && Number.isFinite(state.currentTime)) {
+          audio.currentTime = state.currentTime;
+        }
+        if (state.playing === false) {
+          wantsAutoplayRef.current = false;
+        }
+      }
+    } catch {
+      // Ignore corrupted persisted playback state.
+    }
+
     audio.addEventListener("ended", stopOnEnded);
+    audio.addEventListener("timeupdate", saveState);
+    window.addEventListener("pagehide", saveState);
+    window.addEventListener("beforeunload", saveState);
 
     return () => {
+      saveState();
       audio.pause();
       audio.removeEventListener("ended", stopOnEnded);
+      audio.removeEventListener("timeupdate", saveState);
+      window.removeEventListener("pagehide", saveState);
+      window.removeEventListener("beforeunload", saveState);
       audioRef.current = null;
       if (noteTimerRef.current) {
         clearInterval(noteTimerRef.current);
@@ -69,6 +103,10 @@ export function MusicPlayer() {
         setIsPlaying(true);
         setNeedsGesture(false);
         wantsAutoplayRef.current = false;
+        window.localStorage.setItem(
+          MUSIC_STATE_KEY,
+          JSON.stringify({ currentTime: audio.currentTime, playing: true, updatedAt: Date.now() })
+        );
       } catch {
         setIsPlaying(false);
         setNeedsGesture(true);
@@ -83,7 +121,9 @@ export function MusicPlayer() {
       void playMusic();
     };
 
-    void playMusic();
+    if (wantsAutoplayRef.current) {
+      void playMusic();
+    }
 
     window.addEventListener("pointerdown", playAfterFirstGesture, { passive: true });
     window.addEventListener("keydown", playAfterFirstGesture);
@@ -147,6 +187,10 @@ export function MusicPlayer() {
       setIsPlaying(false);
       setNeedsGesture(false);
       wantsAutoplayRef.current = false;
+      window.localStorage.setItem(
+        MUSIC_STATE_KEY,
+        JSON.stringify({ currentTime: audio.currentTime, playing: false, updatedAt: Date.now() })
+      );
       return;
     }
 
@@ -155,6 +199,10 @@ export function MusicPlayer() {
       setIsPlaying(true);
       setNeedsGesture(false);
       wantsAutoplayRef.current = false;
+      window.localStorage.setItem(
+        MUSIC_STATE_KEY,
+        JSON.stringify({ currentTime: audio.currentTime, playing: true, updatedAt: Date.now() })
+      );
     } catch {
       setIsPlaying(false);
       setNeedsGesture(true);

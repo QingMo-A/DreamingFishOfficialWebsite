@@ -24,9 +24,9 @@ export function ModsSection() {
       >
         <div>
           <p className="text-sm font-medium uppercase tracking-[0.22em] text-gold/80">Modpack</p>
-          <h2 className="mt-4 text-4xl font-semibold leading-tight text-white sm:text-5xl">多模组，不只是堆内容</h2>
+          <h2 className="mt-4 text-4xl font-semibold leading-tight text-white sm:text-5xl">多模组，不只是堆数量</h2>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-mist/70">
-            我们更重视模组之间的配合、服务器平衡和玩家体验。
+            我们不会做水槽包式的模组堆砌，而是围绕服务器节奏和守望梦屿的玩法需要挑选内容，并在此基础上进行调整、魔改和必要的自研开发。目标不是把模组越堆越多，而是让每个系统都真正服务于生存、探索、剧情推进与长期稳定体验。
           </p>
         </div>
       </motion.div>

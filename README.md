@@ -2,6 +2,8 @@
 
 梦鱼服（DreamingFish）官网首页项目。页面定位是 Minecraft 合作多模组生存服务器的品牌展示页，包含服务器介绍、玩法特色、模组列表、加入教程、玩家作品、更新日志、背景音乐和点击特效。
 
+当前主站也接入了下一周目「守望梦屿」的预告入口：首页会展示简短预告卡片，完整介绍页通过 `/dreamhaven` 访问。
+
 ## 技术栈
 
 - Next.js App Router
@@ -47,6 +49,12 @@ npm run dev
 
 ```text
 http://localhost:3000
+```
+
+守望梦屿完整介绍页：
+
+```text
+http://localhost:3000/dreamhaven
 ```
 
 ## 生产构建
@@ -103,6 +111,24 @@ lib/site-data.ts
 - 更新日志
 - 页脚链接
 
+首页里的守望梦屿预告区组件在：
+
+```text
+components/DreamHavenSection.tsx
+```
+
+守望梦屿完整介绍页使用从静态 HTML 接入的方式，入口路由在：
+
+```text
+app/dreamhaven/route.ts
+```
+
+对应静态页面在：
+
+```text
+public/dreamhaven/index.html
+```
+
 服务器地址和论坛地址在：
 
 ```text
@@ -112,7 +138,7 @@ lib/constants.ts
 当前配置：
 
 ```ts
-SERVER_ADDRESS = "mc.dreamingfish.cn"
+SERVER_ADDRESS = "dreamingfish.top"
 FORUM_URL = "https://forum.dreamingfish.cn"
 ```
 
@@ -126,6 +152,8 @@ FORUM_URL = "https://forum.dreamingfish.cn"
 public/images/hero-dreamingfish.png
 public/images/about-server.png
 public/audio/bg_music.mp3
+public/dreamhaven/index.html
+public/dreamhaven/assets/
 ```
 
 玩家作品截图墙默认读取：
@@ -136,11 +164,14 @@ public/images/gallery/
 
 如果对应图片不存在，页面会显示渐变占位，不会导致布局崩坏。
 
+守望梦屿页面资源路径应使用 `/dreamhaven/assets/...` 这种绝对路径，避免 `/dreamhaven` 路由下相对路径解析到错误位置。
+
 ## 主要组件
 
 ```text
 components/Navbar.tsx
 components/HeroSection.tsx
+components/DreamHavenSection.tsx
 components/AboutSection.tsx
 components/FeaturesSection.tsx
 components/ModsSection.tsx
@@ -168,7 +199,7 @@ app/globals.css
 
 ## 交互说明
 
-- 点击“复制服务器地址”会复制 `mc.dreamingfish.cn`，并显示底部居中的 Toast。
+- 点击“复制服务器地址”会复制 `dreamingfish.top`，并显示底部居中的 Toast。
 - 右下角音乐按钮控制背景音乐播放和暂停。
 - 页面加载会尝试自动播放音乐。如果浏览器拦截有声自动播放，用户第一次点击、滚动、按键或触摸页面时会自动解锁播放。
 - 点击页面会显示简约的随机水波 / 方块光效。

@@ -20,7 +20,7 @@ export function JoinGuideSection({ onCopy }: JoinGuideSectionProps) {
         className="mx-auto max-w-3xl text-center"
       >
         <p className="text-sm font-medium uppercase tracking-[0.22em] text-aqua/80">Join Guide</p>
-        <h2 className="mt-4 text-4xl font-semibold leading-tight text-white sm:text-5xl">五步加入梦鱼服</h2>
+        <h2 className="mt-4 text-4xl font-semibold leading-tight text-white sm:text-5xl">加入梦鱼服</h2>
       </motion.div>
 
       <motion.div
@@ -44,7 +44,7 @@ export function JoinGuideSection({ onCopy }: JoinGuideSectionProps) {
               <h3 className="text-xl font-semibold text-white">{step.title}</h3>
               <p className="mt-2 text-sm leading-7 text-mist/68">{step.description}</p>
             </div>
-            {index === 3 ? (
+            {step.title === "复制服务器地址" ? (
               <button type="button" onClick={onCopy} className="soft-button w-full md:w-auto">
                 <Copy size={17} /> 复制地址
               </button>

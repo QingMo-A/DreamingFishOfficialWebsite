@@ -30,7 +30,7 @@ export function HeroSection({ onCopy }: HeroSectionProps) {
           transition={{ duration: 0.65 }}
           className="mb-5 rounded-full border border-white/14 bg-white/8 px-4 py-2 text-sm text-mist/78 backdrop-blur-xl"
         >
-          Minecraft 1.20.1 · 合作多模组生存
+          Minecraft 1.21.1 · 合作多模组生存
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 26 }}
@@ -44,9 +44,9 @@ export function HeroSection({ onCopy }: HeroSectionProps) {
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.72, delay: 0.18 }}
-          className="mt-7 max-w-3xl text-balance text-lg leading-8 text-mist/82 sm:text-2xl"
+          className="mt-7 max-w-5xl text-lg leading-8 text-mist/82 sm:text-xl"
         >
-          一个以合作、多模组生存与长期社区建设为核心的 Minecraft 服务器。
+          一个重视公平体验、清晰规则、长期更新与玩家共创的 Minecraft 服务器。
         </motion.p>
         <motion.p
           initial={{ opacity: 0, y: 22 }}
@@ -54,17 +54,20 @@ export function HeroSection({ onCopy }: HeroSectionProps) {
           transition={{ duration: 0.72, delay: 0.27 }}
           className="mt-4 max-w-2xl text-pretty text-base leading-7 text-white/58 sm:text-lg"
         >
-          不是短暂的周目热闹，而是一场由玩家共同书写的世界旅程。
+          不是一场转瞬即逝的热闹，而是一场由玩家共同书写的世界旅程。下一段旅程，已经在守望梦屿里等你。
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.38 }}
-          className="mt-9 flex flex-col gap-3 sm:flex-row"
+          className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
         >
           <a href="#join" className="soft-button bg-white text-night hover:bg-mist">
             <ArrowDown size={18} /> 立即加入
+          </a>
+          <a href="#dreamhaven" className="soft-button bg-aqua/10">
+            <ArrowDown size={18} /> 查看守望梦屿
           </a>
           <button type="button" onClick={onCopy} className="soft-button bg-aqua/10">
             <Copy size={18} /> 复制服务器地址

@@ -1,18 +1,17 @@
 import {
-  Blocks,
-  Compass,
-  Hammer,
+  Handshake,
   Landmark,
-  Map,
   MessageSquareText,
   Pickaxe,
-  Swords
+  ShieldCheck,
+  Wrench
 } from "lucide-react";
 
 export const navItems = [
   { label: "首页", href: "#home" },
   { label: "服务器介绍", href: "#about" },
   { label: "玩法特色", href: "#features" },
+  { label: "守望梦屿", href: "#dreamhaven" },
   { label: "模组列表", href: "#mods" },
   { label: "加入服务器", href: "#join" },
   { label: "玩家作品", href: "#gallery" },
@@ -20,53 +19,53 @@ export const navItems = [
   { label: "论坛", href: "https://forum.dreamingfish.cn", external: true }
 ];
 
-export const heroStats = ["Minecraft 1.20.1", "合作多模组生存", "长期周目", "社区论坛开放中"];
+export const heroStats = ["Minecraft 1.21.1", "合作多模组生存", "守望梦屿预告中", "社区论坛开放中"];
 
 export const aboutCards = [
   {
-    title: "长期运营",
-    description: "不是开几天就结束，而是围绕玩家社区持续维护。"
+    title: "公平公益",
+    description: "不售卖强力装备、特殊权限或数值优势，让成长回到游玩本身。"
   },
   {
-    title: "合作导向",
-    description: "鼓励玩家共同建设、互相交易、组队探索。"
+    title: "清晰规则",
+    description: "用公开沟通和稳定秩序维护环境，而不是靠管理随意裁决。"
   },
   {
-    title: "内容沉淀",
-    description: "攻略、作品、公告和反馈都会通过论坛长期保存。"
+    title: "长期开发",
+    description: "围绕玩家反馈、玩法系统和社区内容持续调整更新。"
   }
 ];
 
 export const features = [
   {
-    title: "合作生存",
-    description: "玩家共同开荒、规划资源、建设基地，而不是孤立地各玩各的。",
-    icon: Pickaxe
+    title: "公益服方向",
+    description: "服务器不售卖强力装备、特殊权限或数值优势。玩家的成长应来自游玩、合作、探索和创造本身。",
+    icon: ShieldCheck
   },
   {
-    title: "多模组探索",
-    description: "科技、建筑、冒险、装饰和世界生成内容共同构成更长的发展路线。",
-    icon: Compass
-  },
-  {
-    title: "城镇与公共工程",
-    description: "鼓励玩家修建道路、主城、交通系统、公共机器和大型工程。",
+    title: "清晰规则",
+    description: "管理不是凌驾于玩家之上的特权身份。服务器会尽量通过明确规则、公开沟通和稳定执行维护秩序。",
     icon: Landmark
   },
   {
-    title: "玩家经济",
-    description: "支持资源交换、委托建设、玩家商店和社区协作。",
-    icon: Blocks
-  },
-  {
-    title: "活动与挑战",
-    description: "定期开放限时活动、建筑赛、探索任务和特殊挑战。",
-    icon: Swords
-  },
-  {
-    title: "论坛社区",
-    description: "攻略、作品展示、BUG 反馈、组队招募和更新日志都会沉淀在论坛中。",
+    title: "积极社区",
+    description: "梦鱼服重视友善、活跃、有参与感的社区氛围。讨论、分享、组队和玩家作品都会成为服务器的一部分。",
     icon: MessageSquareText
+  },
+  {
+    title: "合作建设",
+    description: "服务器鼓励玩家共同规划基地、道路、公共工程、商店和活动，让世界不是一个人孤立完成的存档。",
+    icon: Handshake
+  },
+  {
+    title: "生存生活",
+    description: "砍树、挖矿、种田、建家、经营和装饰仍然是体验底色。服务器希望让普通生活也能被认真对待。",
+    icon: Pickaxe
+  },
+  {
+    title: "持续更新",
+    description: "后续内容会围绕玩法系统、活动、区域探索和玩家反馈持续扩展，并兼顾性能优化与长期稳定。",
+    icon: Wrench
   }
 ];
 
@@ -76,7 +75,7 @@ export const mods = [
   {
     name: "Create",
     category: "科技自动化",
-    description: "使用机械动力构建传送带、工厂和自动化产线。",
+    description: "使用机械动力构建传送带、工厂和自动化产线，适合玩家共同规划公共工程。",
     isCore: true
   },
   {
@@ -88,7 +87,7 @@ export const mods = [
   {
     name: "Biomes O' Plenty",
     category: "世界探索",
-    description: "增加大量新的生物群系，让探索过程更丰富。",
+    description: "增加大量新的生物群系，让探索路线更丰富，也为长期建设提供更多地形选择。",
     isCore: true
   },
   {
@@ -100,7 +99,7 @@ export const mods = [
   {
     name: "JourneyMap",
     category: "辅助体验",
-    description: "提供地图与路径记录，方便玩家探索和协作。",
+    description: "提供地图与路径记录，方便玩家探索、协作和规划公共路线。",
     isCore: false
   },
   {
@@ -113,24 +112,24 @@ export const mods = [
 
 export const joinSteps = [
   {
-    title: "下载启动器",
-    description: "推荐使用 PCL2 或 HMCL 启动器。"
+    title: "加入 QQ 群审核",
+    description: "先加入 QQ 群 289131647，按群内要求完成审核。"
   },
   {
-    title: "导入整合包",
-    description: "下载梦鱼服专用整合包，并在启动器中导入。"
+    title: "阅读游玩指南",
+    description: "审核通过后，认真阅读梦鱼服游玩指南，了解服务器规则、玩法说明和注意事项。"
   },
   {
-    title: "申请白名单",
-    description: "在论坛或社群中提交你的 Minecraft ID。"
+    title: "下载整合包",
+    description: "根据指南下载梦鱼服专用整合包，并在启动器中导入。"
   },
   {
     title: "复制服务器地址",
-    description: "点击按钮复制 mc.dreamingfish.cn，并添加到多人游戏。"
+    description: "点击按钮复制 dreamingfish.top，并添加到多人游戏。"
   },
   {
-    title: "进入服务器",
-    description: "完成准备后，进入梦鱼服，与其他玩家一起开始生存。"
+    title: "享受游戏",
+    description: "完成准备后进入服务器，和其他玩家一起开始属于你的梦鱼服旅程。"
   }
 ];
 
@@ -142,6 +141,12 @@ export const galleryItems = [
 ];
 
 export const changelog = [
+  {
+    date: "2026.05.01",
+    title: "守望梦屿入口接入官网",
+    description: "主站新增下一周目预告区，玩家可以从首页直接进入守望梦屿页面。",
+    tag: "官网"
+  },
   {
     date: "2026.04.28",
     title: "官网展示页启动",
@@ -170,6 +175,7 @@ export const changelog = [
 
 export const footerLinks = [
   { label: "加入服务器", href: "#join" },
+  { label: "守望梦屿", href: "/dreamhaven" },
   { label: "论坛", href: "https://forum.dreamingfish.cn" },
   { label: "更新日志", href: "#changelog" },
   { label: "玩家作品", href: "#gallery" }

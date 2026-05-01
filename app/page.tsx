@@ -6,6 +6,7 @@ import { ChangelogSection } from "@/components/ChangelogSection";
 import { ClickEffect } from "@/components/ClickEffect";
 import { CopyToast } from "@/components/CopyToast";
 import { CTASection } from "@/components/CTASection";
+import { DreamHavenSection } from "@/components/DreamHavenSection";
 import { FeaturesSection } from "@/components/FeaturesSection";
 import { Footer } from "@/components/Footer";
 import { GallerySection } from "@/components/GallerySection";
@@ -42,6 +43,7 @@ export default function Home() {
       <Navbar onCopy={copyServerAddress} />
       <main>
         <HeroSection onCopy={copyServerAddress} />
+        <DreamHavenSection />
         <AboutSection />
         <FeaturesSection />
         <ModsSection />

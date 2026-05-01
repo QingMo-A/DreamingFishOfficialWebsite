@@ -17,9 +17,9 @@ export function FeaturesSection() {
         className="mx-auto max-w-3xl text-center"
       >
         <p className="text-sm font-medium uppercase tracking-[0.22em] text-aqua/80">Play Style</p>
-        <h2 className="mt-4 text-4xl font-semibold leading-tight text-white sm:text-5xl">玩法特色</h2>
+        <h2 className="mt-4 text-4xl font-semibold leading-tight text-white sm:text-5xl">服务器特色</h2>
         <p className="mt-5 text-lg leading-8 text-mist/70">
-          围绕合作、多模组成长线和长期社区，把每一次建设都变成可以被记住的进度。
+          梦鱼服不希望只靠一时热闹维持氛围，而是用清晰规则、公平环境、玩家协作和持续更新支撑长期游玩。
         </p>
       </motion.div>
 
