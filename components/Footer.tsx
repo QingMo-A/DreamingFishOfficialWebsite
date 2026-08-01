@@ -1,4 +1,5 @@
 import { footerLinks } from "@/lib/site-data";
+import { withBasePath } from "@/lib/base-path";
 
 export function Footer() {
   return (
@@ -10,7 +11,7 @@ export function Footer() {
         </div>
         <nav className="flex flex-wrap gap-x-5 gap-y-3" aria-label="页脚导航">
           {footerLinks.map((link) => (
-            <a key={link.label} href={link.href} className="focus-ring rounded-full text-sm text-mist/62 transition hover:text-white">
+            <a key={link.label} href={withBasePath(link.href)} className="focus-ring rounded-full text-sm text-mist/62 transition hover:text-white">
               {link.label}
             </a>
           ))}

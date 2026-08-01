@@ -19,7 +19,7 @@ export const navItems = [
   { label: "论坛", href: "https://forum.dreamingfish.cn", external: true }
 ];
 
-export const heroStats = ["Minecraft 1.21.1", "合作多模组生存", "守望梦屿预告中", "社区论坛开放中"];
+export const heroStats = ["Minecraft 1.20.1", "合作多模组生存", "守望梦屿预告中", "社区论坛开放中"];
 
 export const aboutCards = [
   {

@@ -9,24 +9,25 @@
     @font-face {
       font-family: "MinecraftPixel";
       src:
-        url("/dreamhaven/assets/fonts/minecraft.woff2") format("woff2"),
-        url("/dreamhaven/assets/fonts/minecraft.ttf") format("truetype");
+        url("./assets/fonts/minecraft.woff2") format("woff2"),
+        url("./assets/fonts/minecraft.ttf") format("truetype");
       font-weight: 700;
       font-style: normal;
       font-display: swap;
     }
 
     :root {
-      --image-1: url("/dreamhaven/assets/hero-dreamhaven.png");
-      --image-2: url("/dreamhaven/assets/world-haven.png");
-      --image-3: url("/dreamhaven/assets/world-disaster.png");
-      --image-4: url("/dreamhaven/assets/mainline-core.png");
-      --image-5: url("/dreamhaven/assets/mod-development.png");
-      --image-6: url("/dreamhaven/assets/world-exploration.png");
-      --image-7: url("/dreamhaven/assets/clue-notebook.png");
-      --image-8: url("/dreamhaven/assets/story-progress.png");
-      --image-9: url("/dreamhaven/assets/survival-coop.png");
-      --image-10: url("/dreamhaven/assets/join-dreamhaven.png");
+      --image-1: url("./assets/hero-dreamhaven.png");
+      --image-2: url("./assets/world-haven.png");
+      --image-3: url("./assets/world-disaster.png");
+      --image-4: url("./assets/mainline-core.png");
+      --image-5: url("./assets/mod-development.png");
+      --image-6: url("./assets/world-exploration.png");
+      --image-7: url("./assets/clue-notebook.png");
+      --image-8: url("./assets/story-progress.png");
+      --image-9: url("./assets/survival-coop.png");
+      --image-10: url("./assets/join-dreamhaven.png");
+      --image-11: url("./assets/file_000000000e6871fdb1029b6a860eeb09.png");
       --bg: #05090b;
       --bg-soft: #0b1517;
       --card: rgba(8, 18, 20, 0.82);
@@ -926,6 +927,22 @@
       padding: 0;
     }
 
+    .systems-intro {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      padding: clamp(72px, 10vw, 128px) 0 clamp(42px, 7vw, 82px);
+      text-align: center;
+    }
+
+    .systems-intro .lead {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .systems-intro .keyword-row {
+      margin-top: 28px;
+    }
+
     .showcase-row {
       min-height: 86svh;
       display: grid;
@@ -992,12 +1009,12 @@
         linear-gradient(180deg, #161f24 0%, #080d0e 100%);
     }
 
-    .showcase-row:nth-child(1) .showcase-media { --media-image: var(--image-4); }
-    .showcase-row:nth-child(2) .showcase-media { --media-image: var(--image-5); }
-    .showcase-row:nth-child(3) .showcase-media { --media-image: var(--image-6); }
-    .showcase-row:nth-child(4) .showcase-media { --media-image: var(--image-7); }
-    .showcase-row:nth-child(5) .showcase-media { --media-image: var(--image-8); }
-    .showcase-row:nth-child(6) .showcase-media { --media-image: var(--image-9); }
+    .showcase-row:nth-of-type(1) .showcase-media { --media-image: var(--image-7); }
+    .showcase-row:nth-of-type(2) .showcase-media { --media-image: var(--image-8); }
+    .showcase-row:nth-of-type(3) .showcase-media { --media-image: var(--image-6); }
+    .showcase-row:nth-of-type(4) .showcase-media { --media-image: var(--image-9); }
+    .showcase-row:nth-of-type(5) .showcase-media { --media-image: var(--image-11); }
+    .showcase-row:nth-of-type(6) .showcase-media { --media-image: var(--image-5); }
 
     .showcase-text {
       display: grid;
@@ -1891,6 +1908,7 @@
       <div class="container world-copy reveal">
         <h2 class="display-title">一场由玩家共同推动的故事</h2>
         <p class="lead">梦屿，是一个高度沉浸的方块世界。这里不会用传统任务栏把玩家推向固定路线，也不会把剧情变成只能旁观的演出。玩家将以幸存者的身份踏入梦屿，在自由探索、NPC 关系、多人合作与共同选择中，自然推动整个服务器的故事进度。</p>
+        <p class="lead">在这里，线索不会只是收藏品。玩家需要和伙伴分享发现，判断记录是否可信，推理灾难真正的成因，并决定下一步该如何行动。请不要完全依赖他人的结论：如果错误的判断让梦屿走向毁灭，你也可能成为其中的推手；而如果你能从混乱的信息中找到真正的破局之法，也许你就会成为改变梦屿未来的关键。</p>
         <div class="keyword-row">
           <span class="keyword-chip">自由探索</span>
           <span class="keyword-chip">NPC 关系</span>
@@ -1923,6 +1941,17 @@
     </section>
 
     <section class="showcase" id="life">
+      <div class="systems-intro reveal">
+        <h2 class="display-title">玩法系统，不只是内容堆叠</h2>
+        <p class="lead">守望梦屿将首次使用我们精心开发的自研模组。模组拥有常见的服务器管理功能，此外为了符合玩法的氛围，我们修改了更沉浸的游戏 UI；而最重要的核心玩法系统，则完全为新周目设计编写，会让玩家们的生存、探索、协作与故事推进相较于原版体验焕然一新。</p>
+        <div class="keyword-row">
+          <span class="keyword-chip">自研模组</span>
+          <span class="keyword-chip">管理优化</span>
+          <span class="keyword-chip">沉浸 UI</span>
+          <span class="keyword-chip">核心玩法系统</span>
+        </div>
+      </div>
+
       <article class="showcase-row">
         <div class="showcase-media media-explore" aria-hidden="true"></div>
         <div class="showcase-text reveal">
@@ -2033,7 +2062,7 @@
     const navItems = [...document.querySelectorAll('.nav-links a')];
     const sections = navItems.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
     const notes = ['♪', '♫', '♬', '♩', '♭'];
-    const audio = new Audio('/audio/bg_music.mp3');
+    const audio = new Audio('../audio/bg_music.mp3');
     const musicStateKey = 'dreamingfish:bg-music-state';
     let isMusicPlaying = false;
     let wantsAutoplay = true;

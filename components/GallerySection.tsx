@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import { cardContainerMotion, cardMotion, galleryItems, sectionMotion } from "@/lib/site-data";
+import { withBasePath } from "@/lib/base-path";
 
 export function GallerySection() {
   const reduceMotion = useReducedMotion();
@@ -56,7 +57,7 @@ function GalleryCard({ item, reduceMotion }: GalleryCardProps) {
     >
       {!failed ? (
         <Image
-          src={item.image}
+          src={withBasePath(item.image)}
           alt={`${item.title} - ${item.author}`}
           fill
           sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { aboutCards, cardContainerMotion, cardMotion, sectionMotion } from "@/lib/site-data";
+import { withBasePath } from "@/lib/base-path";
 
 export function AboutSection() {
   const reduceMotion = useReducedMotion();
@@ -52,7 +53,7 @@ export function AboutSection() {
         className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl shadow-black/35 sm:aspect-[5/4] lg:aspect-[4/5]"
       >
         <Image
-          src="/images/about-server.png"
+          src={withBasePath("/images/about-server.png")}
           alt="梦鱼服合作多模组世界风景"
           fill
           sizes="(min-width: 1024px) 42vw, 90vw"

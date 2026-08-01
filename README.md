@@ -248,3 +248,19 @@ npm run build
 ```
 
 确保构建通过后再上传或触发自动部署。
+
+### GitHub Pages
+
+仓库包含 `.github/workflows/deploy-pages.yml`，推送到 `main` 后会自动构建并发布静态网站。
+
+首次部署时，在 GitHub 仓库的 `Settings > Pages` 中把 `Source` 设为 `GitHub Actions`。项目站点地址为：
+
+```text
+https://qingmo-a.github.io/DreamingFishOfficialWebsite/
+```
+
+以后需要增加文档时，可以把静态文档输出放入 `public/docs/`，发布后通过以下地址访问：
+
+```text
+https://qingmo-a.github.io/DreamingFishOfficialWebsite/docs/
+```

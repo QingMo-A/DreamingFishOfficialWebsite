@@ -3,9 +3,10 @@
 import { Music, Pause } from "lucide-react";
 import { AnimatePresence, motion, useAnimationFrame, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { withBasePath } from "@/lib/base-path";
 
 const NOTES = ["♪", "♫", "♬", "♩", "♭"];
-const MUSIC_SRC = "/audio/bg_music.mp3";
+const MUSIC_SRC = withBasePath("/audio/bg_music.mp3");
 const MUSIC_STATE_KEY = "dreamingfish:bg-music-state";
 
 type FloatingNote = {

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowRight, BookOpen, HeartPulse, Users } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { cardContainerMotion, cardMotion, sectionMotion } from "@/lib/site-data";
+import { withBasePath } from "@/lib/base-path";
 
 const previewItems = [
   {
@@ -39,7 +40,7 @@ export function DreamHavenSection() {
       <motion.article className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-night shadow-2xl shadow-black/35">
         <div className="absolute inset-0">
           <Image
-            src="/dreamhaven/assets/1.png"
+            src={withBasePath("/dreamhaven/assets/hero-dreamhaven.png")}
             alt="守望梦屿预告图"
             fill
             sizes="100vw"
@@ -56,7 +57,13 @@ export function DreamHavenSection() {
               <span className="mt-2 block">守望梦屿</span>
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-mist/72">
-              守望梦屿是梦鱼服正在精心开发的下一周目玩法，也是我们准备向玩家展示的新故事起点。它会把“合作生存”往前推进一步，让你从灾变后的大陆里重新理解探索、建造和彼此依赖的意义。梦屿曾是一片让人慢下来生活、重新开始做梦的温柔之地，而现在，污染、失序与未知危机正在改变它。玩家将以幸存者的身份踏入梦屿，在建造据点、寻找记录、整理线索和彼此协作中，一步步推动服务器故事向前发展。
+              守望梦屿是梦鱼服正在精心开发的下一周目玩法，也是我们准备向玩家展示的新故事起点。它会把“合作生存”往前推进一步，让你从灾变后的大陆里重新理解探索、建造和彼此依赖的意义。梦屿曾是一片让人慢下来生活、重新开始做梦的温柔之地，而现在，污染、失序与未知危机正在改变它。玩家将以幸存者的身份踏入梦屿，在建造据点、寻找记录、整理线索、推进剧情任务、发展人物关系和彼此协作中，一步步推动服务器故事向前发展。
+            </p>
+            <p className="mt-4 max-w-2xl text-lg leading-8 text-mist/72">
+              在这里，线索不会只是收藏品。你需要和伙伴分享发现，判断记录是否可信，推理灾难真正的成因，并决定下一步该如何行动。请不要完全依赖他人的结论：如果错误的判断让梦屿走向毁灭，你也可能成为其中的推手；而如果你能从混乱的信息中找到真正的破局之法，也许你就会成为改变梦屿未来的关键。
+            </p>
+            <p className="mt-4 text-lg font-semibold text-aqua">
+              守望梦屿将于今年夏天推出。
             </p>
           </div>
 
@@ -87,7 +94,7 @@ export function DreamHavenSection() {
           </motion.div>
 
           <div className="mt-9">
-            <a href="/dreamhaven" className="soft-button w-full bg-white text-night hover:bg-mist sm:w-fit">
+            <a href={withBasePath("/dreamhaven/")} className="soft-button w-full bg-white text-night hover:bg-mist sm:w-fit">
               <ArrowRight size={18} /> 查看完整预告
             </a>
           </div>
