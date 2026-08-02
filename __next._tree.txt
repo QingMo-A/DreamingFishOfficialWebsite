@@ -1,0 +1,3 @@
+:HL["/DreamingFish-Website/_next/static/chunks/0pqhbgox0b7p1.css","style"]
+:HC["/",""]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"T480YvsMB6tW9PZu0636s"}
